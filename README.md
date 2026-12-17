@@ -2,7 +2,7 @@
 
 Live unemployment rates of the 20 largest economies (the 19 G20 member countries plus Spain), taken straight from official statistics and updated as soon as new figures are published.
 
-**Live site:** https://unemployment-watch.pages.dev
+**Live site:** https://unemployment-watch-e7t.pages.dev
 
 ## What it does
 

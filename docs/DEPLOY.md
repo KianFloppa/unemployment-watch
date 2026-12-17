@@ -9,7 +9,7 @@
 | Framework preset | None |
 | Build command | (empty) |
 | Build output directory | `public` |
-| URL | https://unemployment-watch.pages.dev |
+| URL | https://unemployment-watch-e7t.pages.dev (the plain name was taken on pages.dev) |
 
 Every push to `main` (including the automatic data commits) deploys the site. `public/_headers` sets caching (data files are cached for 5 minutes only) and a strict Content Security Policy.
 
