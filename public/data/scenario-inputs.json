@@ -1,0 +1,247 @@
+{
+ "updated": "2026-12-17",
+ "countries": {
+  "USA": {
+   "group": "advanced",
+   "aiExposure": 60,
+   "aiExposureIsCountry": true,
+   "aiHighRisk": 33.0,
+   "heat1995": 0.11,
+   "heat2030": 0.21,
+   "heatNote": null
+  },
+  "CHN": {
+   "group": "emerging",
+   "aiExposure": 40,
+   "aiExposureIsCountry": false,
+   "aiHighRisk": 24.0,
+   "heat1995": 0.55,
+   "heat2030": 0.78,
+   "heatNote": null
+  },
+  "DEU": {
+   "group": "advanced",
+   "aiExposure": 60,
+   "aiExposureIsCountry": false,
+   "aiHighRisk": 33.0,
+   "heat1995": 0,
+   "heat2030": 0,
+   "heatNote": "too small to report (Western/Northern Europe below 0.1%)"
+  },
+  "JPN": {
+   "group": "advanced",
+   "aiExposure": 60,
+   "aiExposureIsCountry": false,
+   "aiHighRisk": 33.0,
+   "heat1995": 0.1,
+   "heat2030": 0.21,
+   "heatNote": null
+  },
+  "IND": {
+   "group": "emerging",
+   "aiExposure": 26,
+   "aiExposureIsCountry": true,
+   "aiHighRisk": 15.6,
+   "heat1995": 4.31,
+   "heat2030": 5.8,
+   "heatNote": null
+  },
+  "GBR": {
+   "group": "advanced",
+   "aiExposure": 70,
+   "aiExposureIsCountry": true,
+   "aiHighRisk": 38.5,
+   "heat1995": 0,
+   "heat2030": 0,
+   "heatNote": "too small to report (Western/Northern Europe below 0.1%)"
+  },
+  "FRA": {
+   "group": "advanced",
+   "aiExposure": 60,
+   "aiExposureIsCountry": false,
+   "aiHighRisk": 33.0,
+   "heat1995": 0,
+   "heat2030": 0,
+   "heatNote": "too small to report (Western/Northern Europe below 0.1%)"
+  },
+  "ITA": {
+   "group": "advanced",
+   "aiExposure": 60,
+   "aiExposureIsCountry": false,
+   "aiHighRisk": 33.0,
+   "heat1995": 0.01,
+   "heat2030": 0.01,
+   "heatNote": null
+  },
+  "CAN": {
+   "group": "advanced",
+   "aiExposure": 60,
+   "aiExposureIsCountry": false,
+   "aiHighRisk": 33.0,
+   "heat1995": 0,
+   "heat2030": 0,
+   "heatNote": null
+  },
+  "BRA": {
+   "group": "emerging",
+   "aiExposure": 41,
+   "aiExposureIsCountry": true,
+   "aiHighRisk": 24.6,
+   "heat1995": 0.44,
+   "heat2030": 0.84,
+   "heatNote": null
+  },
+  "RUS": {
+   "group": "emerging",
+   "aiExposure": 40,
+   "aiExposureIsCountry": false,
+   "aiHighRisk": 24.0,
+   "heat1995": 0,
+   "heat2030": 0.01,
+   "heatNote": null
+  },
+  "KOR": {
+   "group": "advanced",
+   "aiExposure": 60,
+   "aiExposureIsCountry": false,
+   "aiHighRisk": 33.0,
+   "heat1995": 0.03,
+   "heat2030": 0.08,
+   "heatNote": null
+  },
+  "AUS": {
+   "group": "advanced",
+   "aiExposure": 60,
+   "aiExposureIsCountry": false,
+   "aiHighRisk": 33.0,
+   "heat1995": 0.04,
+   "heat2030": 0.07,
+   "heatNote": null
+  },
+  "MEX": {
+   "group": "emerging",
+   "aiExposure": 40,
+   "aiExposureIsCountry": false,
+   "aiHighRisk": 24.0,
+   "heat1995": 0.64,
+   "heat2030": 0.9,
+   "heatNote": null
+  },
+  "ESP": {
+   "group": "advanced",
+   "aiExposure": 60,
+   "aiExposureIsCountry": false,
+   "aiHighRisk": 33.0,
+   "heat1995": 0.02,
+   "heat2030": 0.03,
+   "heatNote": null
+  },
+  "IDN": {
+   "group": "emerging",
+   "aiExposure": 40,
+   "aiExposureIsCountry": false,
+   "aiHighRisk": 24.0,
+   "heat1995": 2.14,
+   "heat2030": 2.97,
+   "heatNote": null
+  },
+  "TUR": {
+   "group": "emerging",
+   "aiExposure": 40,
+   "aiExposureIsCountry": false,
+   "aiHighRisk": 24.0,
+   "heat1995": 0.03,
+   "heat2030": 0.05,
+   "heatNote": null
+  },
+  "SAU": {
+   "group": "emerging",
+   "aiExposure": 40,
+   "aiExposureIsCountry": false,
+   "aiHighRisk": 24.0,
+   "heat1995": 0.2,
+   "heat2030": 0.5,
+   "heatNote": null
+  },
+  "ARG": {
+   "group": "emerging",
+   "aiExposure": 40,
+   "aiExposureIsCountry": false,
+   "aiHighRisk": 24.0,
+   "heat1995": 0.05,
+   "heat2030": 0.15,
+   "heatNote": null
+  },
+  "ZAF": {
+   "group": "emerging",
+   "aiExposure": 40,
+   "aiExposureIsCountry": false,
+   "aiHighRisk": 24.0,
+   "heat1995": 0.04,
+   "heat2030": 0.07,
+   "heatNote": null
+  }
+ },
+ "presets": [
+  {
+   "id": "official",
+   "name": "Official forecast",
+   "ai": 0,
+   "heat": 0,
+   "text": "The IMF's own forecast. No extra effect from AI or heat."
+  },
+  {
+   "id": "pace",
+   "name": "Current pace",
+   "ai": 1.5,
+   "heat": 1,
+   "text": "AI keeps adding to unemployment at the rate measured in the US so far, plus ILO heat losses on a 1.5 degree path."
+  },
+  {
+   "id": "fast",
+   "name": "Fast automation",
+   "ai": 10,
+   "heat": 1.5,
+   "text": "One in ten high-risk jobs disappears for good and is not replaced, with somewhat more heating."
+  },
+  {
+   "id": "extreme",
+   "name": "Mass automation + hot world",
+   "ai": 30,
+   "heat": 3,
+   "text": "Worst case: almost a third of high-risk jobs gone for good, and heat losses three times the ILO path, all counted as unemployment."
+  }
+ ],
+ "evidence": [
+  {
+   "text": "About 60% of jobs in rich countries and 40% in emerging ones are exposed to AI. Roughly half of those could be helped rather than replaced.",
+   "source": "IMF, Jan 2024",
+   "url": "https://www.imf.org/en/publications/staff-discussion-notes/issues/2024/01/14/gen-ai-artificial-intelligence-and-the-future-of-work-542379"
+  },
+  {
+   "text": "Measured so far: AI has added roughly 0.15 points to the US unemployment rate (estimate, Aug 2026).",
+   "source": "Morgan Stanley via metavert.io",
+   "url": "https://metavert.io/ai-and-entry-level-jobs"
+  },
+  {
+   "text": "Young workers (22 to 25) in the most AI-exposed jobs: employment about 19% below where it would otherwise be.",
+   "source": "Stanford Digital Economy Lab, Aug 2026 update",
+   "url": "https://digitaleconomy.stanford.edu/"
+  },
+  {
+   "text": "Employers expect 92 million jobs to disappear by 2030 but 170 million new ones to appear, a net gain of 78 million.",
+   "source": "World Economic Forum, Future of Jobs 2025",
+   "url": "https://www.weforum.org/publications/the-future-of-jobs-report-2025/"
+  },
+  {
+   "text": "Heat is expected to wipe out 2.2% of all working hours worldwide in 2030 (80 million full-time jobs' worth), 5.8% in India.",
+   "source": "ILO, Working on a warmer planet",
+   "url": "https://www.ilo.org/publications/major-publications/working-warmer-planet-effect-heat-stress-productivity-and-decent-work"
+  },
+  {
+   "text": "South Korea has the most factory robots per worker in the world (1,066 per 10,000) and one of the lowest unemployment rates of the 20.",
+   "source": "IFR World Robotics, Nov 2026",
+   "url": "https://ifr.org/ifr-press-releases/news/robotics-1"
+  }
+ ]
+}

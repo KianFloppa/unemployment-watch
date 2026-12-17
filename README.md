@@ -9,6 +9,7 @@ Live unemployment rates of the 20 largest economies (the 19 G20 member countries
 - **Latest:** animated ranking of all 20 countries with the newest figure, change against a year earlier, a 3-year sparkline and a ring showing how close the next release is.
 - **Time machine:** scrub or play 2000 to today; the bars race into their ranks year by year (IMF annual data, the same method for every country).
 - **Country details:** tap a country for its full history chart (monthly or quarterly), the long view since 2000 with IMF forecasts, and a comparison with the OECD average.
+- **Forecast to 2031:** the official IMF forecast plus a scenario explorer (AI and robots, global heating) that shows the extra people out of work per country.
 - **Fresh releases / Coming up next:** which figures came out recently and which are expected soon.
 - An open page re-checks for new data every 10 minutes and highlights a country when its new figure arrives.
 
@@ -26,6 +27,7 @@ GitHub Actions (every 3 h) -> scripts/fetch-data.mjs -> public/data/*.json -> gi
 If a source is down, the last good figures are kept, so a failed check never makes the site worse.
 
 Details on every source, country and definition: [docs/DATA.md](docs/DATA.md).
+Forecast and AI / robots / heating scenarios: [docs/FORECAST.md](docs/FORECAST.md).
 Hosting and setup: [docs/DEPLOY.md](docs/DEPLOY.md).
 
 ## Project layout

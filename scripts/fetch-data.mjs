@@ -180,8 +180,22 @@ async function fromImf() {
   for (const c of COUNTRIES) {
     const vals = j.values?.LUR?.[c.iso3] ?? {};
     const pts = Object.entries(vals).filter(([y]) => +y >= 2000 && +y <= lastActual).map(([p, v]) => ({ p, v }));
-    const proj = Object.entries(vals).filter(([y]) => +y > lastActual && +y <= lastActual + 3).map(([p, v]) => ({ p, v: round(v) }));
+    const proj = Object.entries(vals).filter(([y]) => +y > lastActual && +y <= lastActual + 6).map(([p, v]) => ({ p, v: round(v) }));
     out[c.iso3] = series("imf", "A", pts, { label: "Annual", projections: proj });
+  }
+  return out;
+}
+
+// Labour force size (people working or looking for work, ILO modelled estimates incl. projections),
+// used to turn rates into numbers of people.
+async function fromIloLabourForce() {
+  const codes = COUNTRIES.map((c) => c.iso3).join("+");
+  const url = `https://rplumber.ilo.org/data/indicator/?id=EAP_2EAP_SEX_AGE_NB_A&ref_area=${codes}&sex=SEX_T&classif1=AGE_YTHADULT_YGE15&timefrom=2024&type=code&format=.csv`;
+  const rows = parseCsv(await get(url));
+  const out = {};
+  for (const r of rows) {
+    const v = parseFloat(r.obs_value);
+    if (Number.isFinite(v)) (out[r.ref_area] ??= {})[r.time] = Math.round(v); // thousands of people
   }
   return out;
 }
@@ -211,6 +225,7 @@ async function main() {
     iloQ: fromIlo("Q", ILO_QUARTERLY),
     iloM: fromIlo("M", ILO_MONTHLY),
     imf: fromImf(),
+    lf: fromIloLabourForce(),
   };
   const results = {};
   const errors = [];
@@ -281,6 +296,7 @@ async function main() {
       nextExpected: iso(nextExpected),
       history: main.points.slice(main.freq === "M" ? -132 : main.freq === "Q" ? -48 : -27),
       annual: imf ? { points: imf.points, projections: imf.projections ?? [] } : null,
+      labourForce: results.lf[c.iso3] ?? prev?.labourForce ?? null,
       sourcesTried: cands.map((s) => ({ source: s.source, freq: s.freq, latest: s.points.at(-1).p })),
     });
   }
@@ -298,7 +314,7 @@ async function main() {
   };
 
   // Only bump lastChange when actual figures changed (keeps git history clean).
-  const fingerprint = (d) => JSON.stringify(d?.countries?.map((c) => [c.iso3, c.history, c.annual]) ?? null);
+  const fingerprint = (d) => JSON.stringify(d?.countries?.map((c) => [c.iso3, c.history, c.annual, c.labourForce]) ?? null);
   const changed = fingerprint(previous) !== fingerprint(data);
   if (changed) data.lastChange = now.toISOString();
 

@@ -69,6 +69,40 @@
     <p class="board-foot" id="boardFoot"></p>
   </section>
 
+  <section class="card fc" id="forecast">
+    <div class="fc-head">
+      <div>
+        <h2>Forecast to <span id="fcYearT">2031</span></h2>
+        <p class="fc-lead">Start from the IMF's official forecast, then add what AI, robots and a hotter planet could do. Pick a scenario or set your own.</p>
+      </div>
+    </div>
+    <div class="presets" id="presets" role="radiogroup" aria-label="Scenario"></div>
+    <p class="preset-text" id="presetText"></p>
+
+    <div class="knobs">
+      <div class="knob-box">
+        <div class="knob-top"><label for="aiR">AI and robots</label><b id="aiV">0%</b></div>
+        <input type="range" id="aiR" min="0" max="50" step="0.5" value="0">
+        <small>Share of high-risk jobs (exposed to AI and hard to combine with it) that are gone for good by 2031 and not replaced by new work.</small>
+      </div>
+      <div class="knob-box">
+        <div class="knob-top"><label for="heatR">Global heating</label><b id="heatV">off</b></div>
+        <input type="range" id="heatR" min="0" max="5" step="0.1" value="0">
+        <small>1x is the ILO's path for 1.5 degrees of warming; higher means a hotter world. Work hours lost to heat are counted as unemployment (worst case).</small>
+      </div>
+    </div>
+
+    <div class="fc-sum" id="fcSum"></div>
+    <div class="fc-chart" id="fcChart"></div>
+    <div class="fc-list" id="fcList" role="list"></div>
+
+    <details class="evidence">
+      <summary>What the research says so far</summary>
+      <ul id="evidence"></ul>
+      <p class="small">How the scenarios are calculated: see <a href="https://github.com/KianFloppa/unemployment-watch/blob/main/docs/FORECAST.md" target="_blank" rel="noopener">FORECAST.md</a>. Scenarios are what-ifs, not predictions.</p>
+    </details>
+  </section>
+
   <section class="duo">
     <div class="card">
       <h2>Fresh releases</h2>
@@ -103,5 +137,6 @@
   data-note="Data: OECD, ILO, IMF, IBGE, INDEC."></footer>
 <script src="/shared/kf-footer.js" defer></script>
 <script src="/assets/app.js" defer></script>
+<script src="/assets/forecast.js" defer></script>
 </body>
 </html>
