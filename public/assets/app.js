@@ -196,7 +196,7 @@
         val.textContent = v == null ? "no data" : `${fmt(v, state.mode === "time" ? 1 : v < 10 ? 1 : 1)}%`;
         const inside = pct > 0.62;
         val.classList.toggle("inside", inside);
-        val.style.left = inside ? `calc(${pct * 100}% - 64px)` : `calc(${pct * 100}%)`;
+        val.style.left = inside ? `calc(${pct * 100}% - ${v > max ? 84 : 64}px)` : `calc(${pct * 100}%)`;
       };
       if (first && !reduced) setTimeout(setBar, 120 + i * 35); else setBar();
 
