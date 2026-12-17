@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unemployment Watch - live unemployment rates of 20 major economies</title>
+<meta name="description" content="Live unemployment rates for the G20 economies and Spain, taken straight from official statistics (OECD, ILO, IMF, IBGE, INDEC) and updated as soon as new figures are published.">
+<meta name="theme-color" content="#0b0d12">
+<link rel="canonical" href="https://unemployment-watch.pages.dev/">
+<meta property="og:title" content="Unemployment Watch">
+<meta property="og:description" content="Unemployment rates of 20 major economies, updated whenever new official data comes out.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preload" href="/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/data/unemployment.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/shared/kf-footer.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+
+<header class="top wrap">
+  <a class="brand" href="/">
+    <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect x="3" y="17" width="5" height="12" rx="2"/><rect x="10.5" y="11" width="5" height="18" rx="2"/><rect x="18" y="5" width="5" height="24" rx="2"/><rect x="25.5" y="13" width="5" height="16" rx="2"/></svg>
+    <span>Unemployment <b>Watch</b></span>
+  </a>
+  <div class="live" id="live"><span class="dot"></span><span id="liveText">Loading data</span></div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>How many people are looking for work?</h1>
+    <p class="lead">The unemployment rate of the 20 largest economies (G20 countries and Spain), pulled straight from official statistics. New figures land here within hours of being published.</p>
+  </section>
+
+  <section class="stats" id="stats" aria-label="Summary"></section>
+
+  <section class="board-wrap">
+    <div class="board-head">
+      <div class="tabs" role="tablist" id="modeTabs">
+        <button role="tab" aria-selected="true" data-mode="now">Latest</button>
+        <button role="tab" aria-selected="false" data-mode="time">Time machine</button>
+        <span class="tab-pill" aria-hidden="true"></span>
+      </div>
+      <div class="sorts" id="sorts">
+        <label for="sortSel">Sort</label>
+        <select id="sortSel">
+          <option value="high">Highest first</option>
+          <option value="low">Lowest first</option>
+          <option value="change">Biggest change in a year</option>
+          <option value="fresh">Newest figures</option>
+          <option value="name">A to Z</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="tm" id="tm" hidden>
+      <button class="play" id="play" aria-label="Play">
+        <svg viewBox="0 0 24 24" width="22" height="22" class="i-play"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>
+        <svg viewBox="0 0 24 24" width="22" height="22" class="i-pause"><rect x="6" y="5" width="4.5" height="14" rx="1.2"/><rect x="13.5" y="5" width="4.5" height="14" rx="1.2"/></svg>
+      </button>
+      <div class="tm-year" id="tmYear">2025</div>
+      <input type="range" id="tmRange" min="2000" max="2025" step="0.01" value="2025" aria-label="Year">
+      <p class="tm-note">Annual averages from the IMF World Economic Outlook, so every country is measured the same way. Drag or press play.</p>
+    </div>
+
+    <div class="board" id="board" role="list"></div>
+    <p class="board-foot" id="boardFoot"></p>
+  </section>
+
+  <section class="duo">
+    <div class="card">
+      <h2>Fresh releases</h2>
+      <ol class="feed" id="feed"></ol>
+    </div>
+    <div class="card">
+      <h2>Coming up next</h2>
+      <ol class="feed" id="upcoming"></ol>
+      <p class="small">Estimated from each country's release rhythm. The site checks for new figures every three hours.</p>
+    </div>
+  </section>
+
+  <section class="card about" id="about">
+    <h2>Where the numbers come from</h2>
+    <p>Each country uses the freshest official series available. Rich economies report monthly through the OECD with the same definition (people without work who are looking for it, as a share of everyone working or looking, age 15+, seasonally adjusted). Brazil and Argentina come straight from their statistics offices, other countries from the ILO. China and Indonesia publish no open data feed, so they show the IMF's annual figure.</p>
+    <p>Countries measure unemployment in slightly different ways (age limits, survey periods, urban only for Argentina), so treat small gaps between countries with care. Trends within one country are the most reliable thing to compare.</p>
+    <ul class="srcs" id="srcs"></ul>
+  </section>
+</main>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-backdrop" data-close></div>
+  <article class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+    <button class="x" data-close aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    <div id="detail"></div>
+  </article>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<footer id="kf-footer" data-by="Made by" data-links="Sources|#about;Source code|https://github.com/KianFloppa/unemployment-watch"
+  data-note="Data: OECD, ILO, IMF, IBGE, INDEC."></footer>
+<script src="/shared/kf-footer.js" defer></script>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>

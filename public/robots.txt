@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://unemployment-watch.pages.dev/sitemap.xml
