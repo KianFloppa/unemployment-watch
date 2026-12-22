@@ -268,3 +268,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
   .fc-row{height:42px;grid-template-columns:20px 74px 1fr 46px;gap:8px;padding:0 4px}
   .fc-row .n{font-size:13px}
 }
+/* kf-noselect (2026-12-22, kianfloppa-site docs/NO_SELECT.md): pictures, buttons, menus and logos don't turn blue when you
+   select text or double-click. Normal text stays selectable, typing in fields always works. */
+img,picture,video,canvas,svg,button,summary,select,[role=button],[role=tab],input[type=button],input[type=submit],input[type=reset],a[class*="btn" i],a[class*="button" i],.chip,.tab,header:not(.hero),nav{-webkit-user-select:none;user-select:none}
+input:not([type=button]):not([type=submit]):not([type=reset]),textarea,[contenteditable]:not([contenteditable=false]){-webkit-user-select:text;user-select:text}
